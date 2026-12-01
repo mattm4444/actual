@@ -118,9 +118,8 @@ export function BalanceCell({
             variant="bare"
             style={{
               ...PILL_STYLE,
-              // Line up the ring with the digits rather than the text box,
-              // which has extra room above the digits and sat the ring high
-              ...(hasRing && { gap: 4, alignItems: 'baseline' }),
+              // AutoTextSize leaves alignItems on the button, so set it back
+              ...(hasRing && { gap: 4, alignItems: 'center' }),
               maxWidth: columnWidth,
             }}
             onPress={onPress}
@@ -137,10 +136,10 @@ export function BalanceCell({
               <>
                 <GoalProgressRing
                   progress={ringProgress}
-                  // The ring's bottom edge sits on the baseline and it is a
-                  // little taller than the digits, so drop it a pixel to
-                  // center it on them
-                  style={{ position: 'relative', top: 1 }}
+                  // AutoTextSize can reset alignItems on the button to start
+                  // after the ring shows up, which pinned the ring to the
+                  // top, so center the ring on its own
+                  style={{ alignSelf: 'center' }}
                 />
                 {/* AutoTextSize sizes against its parent, so keep the ring out of it */}
                 <span
